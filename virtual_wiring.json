@@ -1,0 +1,48 @@
+{
+  "mcu": "Virtual-ESP32-DevKit (Simulated Only - No Physical Hardware)",
+  "adc_resolution_bits": 12,
+  "adc_vref_volts": 3.3,
+  "channels": [
+    {
+      "sensor": "voltage",
+      "pin": "GPIO34 (ADC1_CH6)",
+      "interface": "Analog Voltage Divider (0-100V -> 0-3.3V)",
+      "unit": "V",
+      "min_val": 0.0,
+      "max_val": 100.0
+    },
+    {
+      "sensor": "current",
+      "pin": "GPIO35 (ADC1_CH7)",
+      "interface": "Analog Shunt / Hall Sensor (0-100A -> 0-3.3V)",
+      "unit": "A",
+      "min_val": 0.0,
+      "max_val": 100.0
+    },
+    {
+      "sensor": "temperature",
+      "pin": "GPIO32 (ADC1_CH4)",
+      "interface": "Analog NTC / Temp IC (-40 to 125 C -> 0-3.3V)",
+      "unit": "°C",
+      "min_val": -40.0,
+      "max_val": 125.0
+    }
+  ],
+  "outputs": [
+    {
+      "name": "status_led_normal",
+      "pin": "GPIO2",
+      "signal": "HIGH when all sensors NORMAL"
+    },
+    {
+      "name": "alert_buzzer",
+      "pin": "GPIO4",
+      "signal": "HIGH when any sensor in ALERT (value > threshold)"
+    },
+    {
+      "name": "fault_led_red",
+      "pin": "GPIO5",
+      "signal": "HIGH when any sensor in FAULT (out-of-range or missing)"
+    }
+  ]
+}
